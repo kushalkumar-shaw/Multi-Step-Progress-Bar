@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Step Progress Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-bg"></div>
+
+  <div class="container">
+    <div class="form-card">
+
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>Create Your Account</h1>
+          <p class="subtitle">Complete all steps to get started</p>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Steps -->
+      <div class="progress-section">
+        <div class="steps-row" id="stepsRow">
+          <!-- Track lives inside steps-row so positioning aligns with circles -->
+          <div class="track-wrapper">
+            <div class="track-bg"></div>
+            <div class="track-fill" id="progressFill"></div>
+          </div>
+
+          <div class="step active" data-step="1">
+            <div class="step-circle"><span>1</span></div>
+            <div class="step-label">Account</div>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-circle"><span>2</span></div>
+            <div class="step-label">Personal</div>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-circle"><span>3</span></div>
+            <div class="step-label">Preferences</div>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-circle"><span>4</span></div>
+            <div class="step-label">Review</div>
+          </div>
+          <div class="step" data-step="5">
+            <div class="step-circle"><span>5</span></div>
+            <div class="step-label">Done</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Steps (Fieldsets) -->
+      <div class="fieldsets-wrapper">
+
+        <!-- Step 1: Account Setup -->
+        <fieldset class="form-step active" id="step1">
+          <div class="step-header">
+            <h2>Account Setup</h2>
+            <p class="step-desc">Create your login credentials</p>
+          </div>
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="e.g. johndoe" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Min. 8 characters" />
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Personal Info -->
+        <fieldset class="form-step" id="step2">
+          <div class="step-header">
+            <h2>Personal Info</h2>
+            <p class="step-desc">Tell us a bit about yourself</p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstname">First Name</label>
+              <input type="text" id="firstname" placeholder="John" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="lastname">Last Name</label>
+              <input type="text" id="lastname" placeholder="Doe" autocomplete="off" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 000-0000" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" />
+          </div>
+        </fieldset>
+
+        <!-- Step 3: Preferences -->
+        <fieldset class="form-step" id="step3">
+          <div class="step-header">
+            <h2>Preferences</h2>
+            <p class="step-desc">Customize your experience</p>
+          </div>
+          <div class="form-group">
+            <label>Choose a Theme</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="theme" value="light" checked />
+                <span class="radio-box">
+                  <span class="radio-icon">☀️</span>
+                  <span>Light</span>
+                </span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="theme" value="dark" />
+                <span class="radio-box">
+                  <span class="radio-icon">🌙</span>
+                  <span>Dark</span>
+                </span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="theme" value="system" />
+                <span class="radio-box">
+                  <span class="radio-icon">💻</span>
+                  <span>System</span>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notifications</label>
+            <div class="toggle-group">
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-title">Email Updates</span>
+                  <span class="toggle-sub">Weekly digest & product news</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleEmail" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <span class="toggle-title">SMS Alerts</span>
+                  <span class="toggle-sub">Security & account activity</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleSMS" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 4: Review -->
+        <fieldset class="form-step" id="step4">
+          <div class="step-header">
+            <h2>Review Details</h2>
+            <p class="step-desc">Confirm everything looks right</p>
+          </div>
+          <div class="review-card">
+            <div class="review-section">
+              <span class="review-tag">Account</span>
+              <div class="review-row">
+                <span class="review-key">Username</span>
+                <strong class="review-val" id="rev-username">—</strong>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Email</span>
+                <strong class="review-val" id="rev-email">—</strong>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Password</span>
+                <strong class="review-val">••••••••</strong>
+              </div>
+            </div>
+            <div class="review-section">
+              <span class="review-tag">Personal</span>
+              <div class="review-row">
+                <span class="review-key">Full Name</span>
+                <strong class="review-val" id="rev-name">—</strong>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Phone</span>
+                <strong class="review-val" id="rev-phone">—</strong>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Date of Birth</span>
+                <strong class="review-val" id="rev-dob">—</strong>
+              </div>
+            </div>
+            <div class="review-section">
+              <span class="review-tag">Preferences</span>
+              <div class="review-row">
+                <span class="review-key">Theme</span>
+                <strong class="review-val" id="rev-theme">—</strong>
+              </div>
+              <div class="review-row">
+                <span class="review-key">Email Updates</span>
+                <strong class="review-val" id="rev-email-notif">—</strong>
+              </div>
+              <div class="review-row">
+                <span class="review-key">SMS Alerts</span>
+                <strong class="review-val" id="rev-sms">—</strong>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Step 5: Success -->
+        <fieldset class="form-step" id="step5">
+          <div class="success-state">
+            <div class="success-ring">
+              <div class="success-icon">✓</div>
+            </div>
+            <h2>You're all set!</h2>
+            <p>Your account has been created successfully.<br />Welcome aboard — let's get started! 🎉</p>
+            <button class="btn-restart" id="restartBtn">← Start Over</button>
+          </div>
+        </fieldset>
+
+      </div>
+      <!-- /fieldsets-wrapper -->
+
+      <!-- Navigation Footer -->
+      <div class="nav-footer" id="navFooter">
+        <button class="btn btn-prev" id="prevBtn" disabled>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <span class="step-counter" id="stepCounter">Step 1 of 4</span>
+        <button class="btn btn-next" id="nextBtn">
+          Next
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+    </div>
+    <!-- /form-card -->
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
