@@ -1,5 +1,9 @@
 # Multi Step Progress Bar
 
+**Live Demo:** [https://kushalkumar-shaw.github.io/Multi-Step-Progress-Bar/](https://kushalkumar-shaw.github.io/Multi-Step-Progress-Bar/)
+
+![Screenshot](sc/main.jpg)
+
 A polished multi-step onboarding form built with plain HTML, CSS, and JavaScript. The interface guides users through account setup, personal details, preferences, a review screen, and a final success state with a live progress indicator.
 
 ## Features
